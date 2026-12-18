@@ -13,9 +13,10 @@ export function ProductList() {
   const setSearchQuery = useShopStore((state) => state.setSearchQuery);
 
   const debouncedQuery = useDebounce(searchQuery, 200);
+  const activeQuery = searchQuery === '' ? '' : debouncedQuery;
 
   const filteredProducts = useMemo(() => {
-    const normalized = debouncedQuery.trim().toLowerCase();
+    const normalized = activeQuery.trim().toLowerCase();
     if (!normalized) return products;
     return products.filter(
       (product) =>
@@ -23,7 +24,7 @@ export function ProductList() {
         product.category.toLowerCase().includes(normalized) ||
         product.description.toLowerCase().includes(normalized)
     );
-  }, [products, debouncedQuery]);
+  }, [products, activeQuery]);
 
   if (isLoadingProducts) {
     return (
@@ -46,9 +47,14 @@ export function ProductList() {
   }
 
   if (filteredProducts.length === 0) {
+    const trimmedQuery = activeQuery.trim();
     return (
       <section className="products-status">
-        <p>No products matched &ldquo;{debouncedQuery}&rdquo;.</p>
+        <p>
+          {trimmedQuery
+            ? `No products matched “${trimmedQuery}”.`
+            : 'No products available.'}
+        </p>
         {searchQuery && (
           <button
             type="button"

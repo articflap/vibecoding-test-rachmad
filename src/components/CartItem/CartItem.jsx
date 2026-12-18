@@ -34,8 +34,10 @@ export function CartItem({ item }) {
       requestRemoveItem(product);
       return;
     }
-    if (parsed !== quantity) {
-      setItemQuantity(product.id, parsed);
+    const clamped = Math.min(9999, parsed);
+    setInputValue(String(clamped));
+    if (clamped !== quantity) {
+      setItemQuantity(product.id, clamped);
     }
   };
 
