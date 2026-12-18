@@ -1,0 +1,33 @@
+CONTEKAN PROMPT INTERVIEW (JAVASCRIPT)
+====================================================================
+
+1. RENCANA (0-4m)
+"Saya mau buat [SOAL] pakai Vanilla JS (ES Modules) + node --test
+(tanpa library eksternal). Jangan tulis kode dulu. Buat rencana singkat:
+- Struktur modular & scalable (pisah core logic, UI/I/O, tests)
+- 3-4 edge case kritis & rencana unit test"
+
+2. SETUP & CORE LOGIC (4-12m)
+"Rencana oke. Buat setup minimal dan core logic dulu tanpa sentuh DOM.
+Ringkas saja, tangani semua edge case dari rencana, dan export fungsinya untuk di-test."
+
+3. INTEGRASI UI (12-19m)
+"Hubungkan core logic ke UI. Wajib ada state Loading, Data, Empty,
+Error + tombol Retry. Disable tombol saat loading, aman dari XSS
+(textContent), dan cek 0 console error."
+(Jika backend/API: "Hubungkan ke endpoint, validasi input & error jelas.")
+
+4. TESTING (19-25m)
+"Buat unit test core logic untuk happy path dan semua edge case dari
+rencana (termasuk error/retry). Jalankan test-nya dan pastikan lolos."
+
+5. AUDIT (25-30m)
+"Audit singkat: cek bug, race condition, memory leak, dan hapus sisa
+console.log atau kode tak terpakai."
+
+--------------------------------------------------------------------
+DARURAT:
+- Kepanjangan : "Over-engineering. Sederhanakan tanpa library tambahan."
+- Error       : "Error ini: [PASTE]. Jelaskan singkat lalu perbaiki."
+- Bingung     : "Jelaskan singkat alur [FILE] sebelum kita lanjut."
+====================================================================

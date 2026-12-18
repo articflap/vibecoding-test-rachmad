@@ -1,0 +1,94 @@
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1100;
+}
+
+.dialog-panel {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  animation: dialog-pop 160ms ease-out;
+}
+
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.dialog-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.dialog-message {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.dialog-btn {
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast);
+}
+
+.dialog-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dialog-btn.cancel {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.dialog-btn.cancel:hover:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+.dialog-btn.confirm.primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.dialog-btn.confirm.primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.dialog-btn.confirm.danger {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.dialog-btn.confirm.danger:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
